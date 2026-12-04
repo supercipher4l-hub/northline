@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northline · Auto Trading Setups for Crypto, Gold, Forex & Nasdaq</title>
+<style>
+:root{--bg:#0a0e17;--card:#111827;--border:#1f2937;--text:#f1f5f9;--muted:#94a3b8;--accent:#22d3ee;--green:#34d399;--red:#f87171;--gold:#fbbf24;}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:1.5rem;letter-spacing:-.5px}.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:1.75rem;font-size:.95rem;transition:color .2s}nav a:hover{color:var(--accent)}
+main{max-width:1120px;margin:0 auto;padding:2.5rem 1.5rem}
+.hero{text-align:center;padding:4rem 1rem 3rem}.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;letter-spacing:-1.5px;margin-bottom:.75rem;line-height:1.1}
+.markets{display:flex;justify-content:center;gap:1.5rem;margin:1.5rem 0;flex-wrap:wrap;font-size:.95rem}.markets span{padding:.35rem .8rem;background:#0f172a;border-radius:999px;border:1px solid var(--border)}
+.cta{display:flex;gap:1rem;justify-content:center;margin-top:2rem;flex-wrap:wrap}.btn{padding:.75rem 1.6rem;border-radius:10px;font-weight:600;text-decoration:none;display:inline-block;border:1px solid transparent;cursor:pointer;font-size:1rem}
+.btn-primary{background:var(--accent);color:#0a0e17}.btn-outline{background:transparent;border-color:var(--border);color:var(--text)}
+section{margin:5rem 0}h2{font-size:2rem;font-weight:700;margin-bottom:.5rem}h2 .num{color:var(--accent);margin-right:.5rem}
+.sub{color:var(--muted);max-width:680px;margin-bottom:2rem}
+.bots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.bot-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem}.bot-card h3{margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem}.live{color:var(--green);font-size:.8rem;font-weight:600}
+.soon{color:var(--gold);font-size:.8rem;font-weight:600}
+.engine-panel,.radar,.replay-box,.plan{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1rem;margin-bottom:1.5rem}.stat{text-align:center}.stat b{display:block;font-size:1.6rem;color:var(--accent)}
+.books{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap}.book-btn{background:#0f172a;border:1px solid var(--border);color:var(--text);padding:.5rem 1rem;border-radius:8px;cursor:pointer}.book-btn.active{background:var(--accent);color:#0a0e17;border-color:var(--accent)}
+.checklist .item{display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--border);font-size:.95rem}
+.item.pass{color:var(--green)}.item.scanning{color:var(--accent)}
+.candles{display:flex;align-items:flex-end;height:140px;gap:5px;margin:1.2rem 0;justify-content:center}.candle{width:20px;background:var(--green);border-radius:3px;transition:opacity .3s}.candle.down{background:var(--red)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem}
+.plan{text-align:center;position:relative}.plan.popular{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.price{font-size:2.4rem;font-weight:800;color:var(--accent);margin:.5rem 0}
+.trade{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:.8rem}
+.levels{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.9rem;margin:.5rem 0}.levels span{color:var(--muted)}
+.notice{background:#1e293b;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:6px;margin:1.5rem 0;color:var(--muted);font-size:.9rem}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:.6rem;padding:1rem}summary{cursor:pointer;font-weight:600}
+footer{text-align:center;color:var(--muted);padding:3rem 1rem;border-top:1px solid var(--border);font-size:.9rem}
+.locked{opacity:.45;pointer-events:none;filter:grayscale(.5)}
+@media(max-width:640px){nav{display:none}.hero{padding:2rem 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">North<span>line</span></div>
+  <nav>
+    <a href="#bots">Bots</a>
+    <a href="#engine">Live engine</a>
+    <a href="#radar">Radar</a>
+    <a href="#wins">Winning trades</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#desk" id="desk-link">Desk</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Auto trading setups for<br>Crypto · Gold · Forex · Nasdaq</h1>
+    <p style="color:var(--muted);max-width:640px;margin:1rem auto">Bots scan Bitcoin, Ethereum, Gold, major pairs and the Nasdaq around the clock. When a high-quality setup appears you get the entry and its exit plan instantly, then live recheck notes until the trade is done.</p>
+    <div class="markets">
+      <span>₿ Crypto LIVE</span>
+      <span>🥇 Gold LIVE</span>
+      <span>💱 Forex LIVE</span>
+      <span>📈 Nasdaq LIVE</span>
+    </div>
+    <div class="cta">
+      <a href="#pricing" class="btn btn-primary">Start demo access</a>
+      <a href="#wins" class="btn btn-outline">See winning trades</a>
+    </div>
+    <div class="notice" style="max-width:720px;margin:2rem auto 0">Checkout is a demo. Nothing is charged and no real wallet is used. Confirm a plan and the desk opens in this browser. Setups are sample data — not live signals or financial advice.</div>
+  </div>
+
+  <section id="bots">
+    <h2><span class="num">01</span> The bots</h2>
+    <p class="sub">4 books. One subscription. Every bot is included in every plan. New books switch on for all members automatically.</p>
+    <div class="bots">
+      <div class="bot-card">
+        <h3>₿ Crypto <span class="live">LIVE</span></h3>
+        <p>BTC · ETH · SOL · BNB · XRP · DOGE · ADA · BCH</p>
+        <p style="margin-top:.6rem;color:var(--muted);font-size:.95rem">Momentum, Trend, Dip Scalper and 5m Scalp. Entry, stop and targets. Rechecked every 5 minutes.</p>
+      </div>
+      <div class="bot-card">
+        <h3>🥇 Gold <span class="live">LIVE</span></h3>
+        <p>XAUUSD</p>
+        <p style="margin-top:.6rem;color:var(--muted);font-size:.95rem">Gold Trend on 1-hour candles, long and short. Own trend engine.</p>
+      </div>
+      <div class="bot-card">
+        <h3>💱 Forex <span class="live">LIVE</span></h3>
+        <p>EURUSD · GBPUSD · USDJPY</p>
+        <p style="margin-top:.6rem;color:var(--muted);font-size:.95rem">London and New York sessions. Session high/low and trend alignment.</p>
+      </div>
+      <div class="bot-card">
+        <h3>📈 Nasdaq <span class="live">LIVE</span></h3>
+        <p>NQ · QQQ · US100</p>
+        <p style="margin-top:.6rem;color:var(--muted);font-size:.95rem">Intraday on 5-minute candles. Always flat by the New York close.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="engine">
+    <h2><span class="num">02</span> Live engine</h2>
+    <p class="sub">Watch the bots scan. Switch books and see the checklist run in real time. This is the live scan simulation.</p>
+    <div class="engine-panel">
+      <div class="stats">
+        <div class="stat"><b id="stat-markets">4</b>markets</div>
+        <div class="stat"><b id="stat-checks">6</b>checks / scan</div>
+        <div class="stat"><b>2</b>trades running</div>
+        <div class="stat"><b>1,240</b>candles read</div>
+      </div>
+      <div class="books">
+        <button class="book-btn active" data-book="crypto">Crypto</button>
+        <button class="book-btn" data-book="gold">Gold</button>
+        <button class="book-btn" data-book="forex">Forex</button>
+        <button class="book-btn" data-book="nasdaq">Nasdaq</button>
+      </div>
+      <div id="scan-label" style="margin-bottom:.8rem;color:var(--accent)">Scanning Crypto book…</div>
+      <div class="checklist" id="checklist"></div>
+    </div>
+  </section>
+
+  <section id="radar">
+    <h2><span class="num">03</span> Market radar</h2>
+    <p class="sub">See what the bots see. Near-breakout watch across all books. Centre = most ready.</p>
+    <div class="radar">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;text-align:center">
+        <div><b>BTC</b><br><span style="color:var(--green)">trend + volume</span></div>
+        <div><b>ETH</b><br><span style="color:var(--accent)">structure test</span></div>
+        <div><b>XAU</b><br><span style="color:var(--gold)">range compress</span></div>
+        <div><b>EURUSD</b><br><span style="color:var(--green)">session high</span></div>
+        <div><b>NQ</b><br><span style="color:var(--accent)">opening drive</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wins">
+    <h2><span class="num">04</span> Winning trades</h2>
+    <p class="sub">Watch a highlight play out. Sample trades replayed candle by candle from entry to exit. Highlights only — not every trade wins.</p>
+    <div class="replay-box">
+      <div class="books" id="replay-btns">
+        <button class="book-btn active" data-r="0">BTC long</button>
+        <button class="book-btn" data-r="1">Gold long</button>
+        <button class="book-btn" data-r="2">NQ short</button>
+      </div>
+      <div id="replay-title" style="margin:.6rem 0;color:var(--muted)"></div>
+      <div class="candles" id="candles"></div>
+      <button class="btn btn-outline" id="play-btn">↻ Replay</button>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span> How it works</h2>
+    <p class="sub">From scan to exit in three steps.</p>
+    <div class="bots">
+      <div class="bot-card"><h3>📡 Bots find the setup</h3><p style="color:var(--muted)">Scan every 10 minutes for breakouts that agree with the higher-timeframe trend. No counter-trend trades.</p></div>
+      <div class="bot-card"><h3>🎯 You get the trade</h3><p style="color:var(--muted)">Entry, stop and targets published the moment the candle closes.</p></div>
+      <div class="bot-card"><h3>🔔 Live recheck</h3><p style="color:var(--muted)">Every 5 minutes: still valid, or closed by the exit rule. Notes update on the desk.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2><span class="num">06</span> Subscription</h2>
+    <p class="sub">Pick a plan. Simulate confirmation to unlock the desk in this browser. Nothing is charged.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>1 Month</h3>
+        <div class="price">$99</div>
+        <p>30 days · all books</p>
+        <button class="btn btn-primary" style="margin-top:1rem;width:100%" onclick="unlock(30)">Simulate confirmation</button>
+      </div>
+      <div class="plan popular">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#0a0e17;font-size:.75rem;font-weight:700;padding:.2rem .7rem;border-radius:999px">Most popular</div>
+        <h3>6 Months</h3>
+        <div class="price">$199</div>
+        <p>182 days · best value</p>
+        <button class="btn btn-primary" style="margin-top:1rem;width:100%" onclick="unlock(182)">Simulate confirmation</button>
+      </div>
+      <div class="plan">
+        <h3>1 Year</h3>
+        <div class="price">$299</div>
+        <p>365 days · all books</p>
+        <button class="btn btn-primary" style="margin-top:1rem;width:100%" onclick="unlock(365)">Simulate confirmation</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="desk">
+    <h2><span class="num">07</span> Desk</h2>
+    <div id="desk-box" class="engine-panel locked">
+      <p style="margin-bottom:1rem">Open sample setups with entry, stop, targets and recheck notes.</p>
+      <div id="trades"></div>
+      <button class="btn btn-outline" style="margin-top:1rem;border-color:var(--red);color:var(--red)" onclick="lock()">End demo access</button>
+    </div>
+    <div id="locked-msg" class="notice">Confirm a plan above to open the desk in this browser.</div>
+  </section>
+
+  <section id="faq">
+    <h2><span class="num">08</span> FAQ</h2>
+    <details open><summary>What is Northline?</summary><p style="margin-top:.6rem;color:var(--muted)">A trading-desk demo with live books for crypto, gold, forex and the Nasdaq, a scanning engine, market radar and trade replays. Checkout is simulated only.</p></details>
+    <details><summary>Does anything get charged?</summary><p style="margin-top:.6rem;color:var(--muted)">No. Confirmation only unlocks the desk in this browser. No wallet, no payment, no real account.</p></details>
+    <details><summary>Are the setups live signals?</summary><p style="margin-top:.6rem;color:var(--muted)">No. All data is sample for the preview. Not financial advice. Trading involves risk.</p></details>
+    <details><summary>Which markets?</summary><p style="margin-top:.6rem;color:var(--muted)">Crypto, Gold (XAU), Forex majors and Nasdaq / QQQ. All included in every plan.</p></details>
+  </section>
+</main>
+
+<footer>
+  Northline demo · sample data only · not live signals or financial advice<br>
+  <a href="https://github.com/supercipher4l-hub/northline" style="color:var(--muted)">Source on GitHub</a>
+</footer>
+
+<script>
+const checks = ['Higher-timeframe trend aligned','Volume confirmation','Breakout of structure','No counter-trend','Risk rules sized','Recheck window clear'];
+const books = {crypto:'Crypto',gold:'Gold',forex:'Forex',nasdaq:'Nasdaq'};
+let current = 'crypto', timer, unlocked = localStorage.getItem('nl_demo')==='1';
+
+function drawChecklist(step){
+  document.getElementById('checklist').innerHTML = checks.map((c,i)=>{
+    let cls = i < step ? 'pass' : i===step ? 'scanning' : '';
+    let icon = i < step ? '✓' : i===step ? '⟳' : '○';
+    return `<div class="item ${cls}">${icon} ${c}</div>`;
+  }).join('');
+}
+function scan(){
+  clearInterval(timer);
+  let s=0;
+  document.getElementById('scan-label').textContent = `Scanning ${books[current]} book…`;
+  drawChecklist(0);
+  timer = setInterval(()=>{
+    s++;
+    drawChecklist(s);
+    if(s>=checks.length){
+      clearInterval(timer);
+      document.getElementById('scan-label').textContent = `${books[current]} scan complete · sample data`;
+      setTimeout(scan, 2000);
+    }
+  },550);
+}
+document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-book]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  current=b.dataset.book;
+  scan();
+});
+
+const replays = [
+  {t:'BTC long · sample +2.4%', c:[45,60,52,75,88,70,95,82,100,90]},
+  {t:'Gold long · sample +1.8%', c:[35,48,42,62,68,55,80,72,85,78]},
+  {t:'NQ short · sample +1.6%', c:[85,75,80,65,58,70,48,55,42,50]}
+];
+function showReplay(i){
+  const r=replays[i];
+  document.getElementById('replay-title').textContent=r.t;
+  document.getElementById('candles').innerHTML=r.c.map((h,idx)=>`<div class="candle${idx%4===2?' down':''}" style="height:${h}%"></div>`).join('');
+}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-r]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  showReplay(+b.dataset.r);
+});
+document.getElementById('play-btn').onclick=()=>{
+  [...document.querySelectorAll('.candle')].forEach((c,i)=>{
+    c.style.opacity='.25';
+    setTimeout(()=>c.style.opacity='1', i*160);
+  });
+};
+
+const sampleTrades=[
+  {sym:'BTCUSDT',side:'Long',e:97240,s:96180,t1:98600,t2:99850,n:'Recheck every 5m · trail after TP1'},
+  {sym:'XAUUSD',side:'Long',e:'2654.2',s:'2641.0',t1:'2668',t2:'2682',n:'Recheck every 5m · close on daily close below entry'},
+  {sym:'NQ',side:'Short',e:21420,s:21580,t1:21240,t2:21080,n:'Recheck every 5m · exit on opening-range reclaim'}
+];
+function renderDesk(){
+  const box=document.getElementById('desk-box');
+  const msg=document.getElementById('locked-msg');
+  if(unlocked){
+    box.classList.remove('locked');
+    msg.style.display='none';
+    document.getElementById('trades').innerHTML=sampleTrades.map(t=>`
+      <div class="trade">
+        <strong>${t.sym} · ${t.side}</strong>
+        <div class="levels">
+          <span>Entry <b>${t.e}</b></span>
+          <span>Stop <b>${t.s}</b></span>
+          <span>TP1 <b>${t.t1}</b></span>
+          <span>TP2 <b>${t.t2}</b></span>
+        </div>
+        <div style="font-size:.9rem;color:var(--muted)">${t.n}</div>
+      </div>`).join('');
+  }else{
+    box.classList.add('locked');
+    msg.style.display='block';
+  }
+}
+function unlock(days){
+  unlocked=true;
+  localStorage.setItem('nl_demo','1');
+  renderDesk();
+  document.getElementById('desk').scrollIntoView({behavior:'smooth'});
+  alert('Demo access unlocked ('+days+' days simulated). Desk is open in this browser.');
+}
+function lock(){
+  unlocked=false;
+  localStorage.removeItem('nl_demo');
+  renderDesk();
+  alert('Demo access ended.');
+}
+
+scan();
+showReplay(0);
+renderDesk();
+</script>
+</body>
+</html>
